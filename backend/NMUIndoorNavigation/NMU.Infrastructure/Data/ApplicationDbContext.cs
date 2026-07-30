@@ -22,10 +22,24 @@ public class ApplicationDbContext : DbContext
     public DbSet<NavigationNode> NavigationNodes => Set<NavigationNode>();
     public DbSet<QRCode> QRCodes => Set<QRCode>();
     public DbSet<NavigationEdge> NavigationEdges => Set<NavigationEdge>();
+    public DbSet<Location> Locations => Set<Location>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
+        modelBuilder.Entity<Location>()
+            .HasOne(l => l.Building)
+            .WithMany()
+            .HasForeignKey(l => l.BuildingId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Location>()
+            .HasOne(l => l.Floor)
+            .WithMany()
+            .HasForeignKey(l => l.FloorId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        
     }
 }

@@ -8,12 +8,16 @@ namespace NMU.Core.Entities;
 public class Room : BaseEntity
 {
     [Required]
-    [MaxLength(100)]
+    [MaxLength(20)]
     public string RoomNumber { get; set; } = string.Empty;
 
+    [Required]
+    [MaxLength(100)]
+    public string Name { get; set; } = string.Empty;
+
+    [MaxLength(500)]
     public string? Description { get; set; }
 
-    [Required]
     public int FloorId { get; set; }
 
     public Floor Floor { get; set; } = null!;

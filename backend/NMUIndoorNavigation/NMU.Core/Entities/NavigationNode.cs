@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace NMU.Core.Entities;
 
@@ -13,6 +10,7 @@ public class NavigationNode : BaseEntity
 
     // Corridor, Room, Stair, Lift, Entrance...
     [Required]
+    [MaxLength(50)]
     public string Type { get; set; } = string.Empty;
 
     public int BuildingId { get; set; }
@@ -23,13 +21,28 @@ public class NavigationNode : BaseEntity
 
     public Floor Floor { get; set; } = null!;
 
-    // Optional link to a room
+    // Room relationship (Restored)
     public int? RoomId { get; set; }
 
     public Room? Room { get; set; }
 
-    public ICollection<NavigationEdge> SourceEdges { get; set; } = new List<NavigationEdge>();
+    // Navigation coordinates
+    public double X { get; set; }
 
-    public ICollection<NavigationEdge> DestinationEdges { get; set; } = new List<NavigationEdge>();
-    public ICollection<QRCode> QRCodes { get; set; } = new List <QRCode>();
+    public double Y { get; set; }
+
+    public bool IsAccessible { get; set; } = true;
+
+    public bool IsEmergencyExit { get; set; }
+
+    public string? Description { get; set; }
+
+    public ICollection<NavigationEdge> SourceEdges { get; set; }
+        = new List<NavigationEdge>();
+
+    public ICollection<NavigationEdge> DestinationEdges { get; set; }
+        = new List<NavigationEdge>();
+
+    public ICollection<QRCode> QRCodes { get; set; }
+        = new List<QRCode>();
 }

@@ -128,7 +128,15 @@ public static class DbSeeder
             Name = "Engineering Entrance",
             Type = "Entrance",
             BuildingId = engineering.Id,
-            FloorId = engFloor1.Id
+            FloorId = engFloor1.Id,
+
+            X = 0,
+            Y = 0,
+
+            Description = "Main entrance to Engineering Building",
+
+            IsAccessible = true,
+            IsEmergencyExit = false
         };
 
         var corridor = new NavigationNode
@@ -136,7 +144,15 @@ public static class DbSeeder
             Name = "Main Corridor",
             Type = "Corridor",
             BuildingId = engineering.Id,
-            FloorId = engFloor1.Id
+            FloorId = engFloor1.Id,
+
+            X = 10,
+            Y = 0,
+
+            Description = "Main hallway connecting lecture rooms",
+
+            IsAccessible = true,
+            IsEmergencyExit = false
         };
 
         var e101 = new NavigationNode
@@ -145,7 +161,17 @@ public static class DbSeeder
             Type = "Room",
             BuildingId = engineering.Id,
             FloorId = engFloor1.Id,
-            RoomId = context.Rooms.First(r => r.RoomNumber == "E101").Id
+
+            RoomId = context.Rooms
+                .First(r => r.RoomNumber == "E101").Id,
+
+            X = 20,
+            Y = 5,
+
+            Description = "Engineering Lecture Hall",
+
+            IsAccessible = true,
+            IsEmergencyExit = false
         };
 
         var e102 = new NavigationNode
@@ -154,7 +180,17 @@ public static class DbSeeder
             Type = "Room",
             BuildingId = engineering.Id,
             FloorId = engFloor1.Id,
-            RoomId = context.Rooms.First(r => r.RoomNumber == "E102").Id
+
+            RoomId = context.Rooms
+                .First(r => r.RoomNumber == "E102").Id,
+
+            X = 20,
+            Y = -5,
+
+            Description = "Engineering Laboratory",
+
+            IsAccessible = true,
+            IsEmergencyExit = false
         };
 
         var stairs = new NavigationNode
@@ -162,7 +198,15 @@ public static class DbSeeder
             Name = "Engineering Stairs",
             Type = "Stair",
             BuildingId = engineering.Id,
-            FloorId = engFloor1.Id
+            FloorId = engFloor1.Id,
+
+            X = 30,
+            Y = 0,
+
+            Description = "Main staircase to upper floor",
+
+            IsAccessible = false,
+            IsEmergencyExit = true
         };
 
         var e201 = new NavigationNode
@@ -171,7 +215,17 @@ public static class DbSeeder
             Type = "Room",
             BuildingId = engineering.Id,
             FloorId = engFloor2.Id,
-            RoomId = context.Rooms.First(r => r.RoomNumber == "E201").Id
+
+            RoomId = context.Rooms
+                .First(r => r.RoomNumber == "E201").Id,
+
+            X = 30,
+            Y = 15,
+
+            Description = "Engineering Computer Laboratory",
+
+            IsAccessible = true,
+            IsEmergencyExit = false
         };
 
         context.NavigationNodes.AddRange(
@@ -188,161 +242,70 @@ public static class DbSeeder
         // Navigation Edges
         // ===========================
 
-        context.NavigationEdges.AddRange(
-
-            new NavigationEdge
-            {
-                FromNodeId = entrance.Id,
-                ToNodeId = corridor.Id,
-                Distance = 10
-            },
-
-            new NavigationEdge
-            {
-                FromNodeId = corridor.Id,
-                ToNodeId = entrance.Id,
-                Distance = 10
-            },
-
-            new NavigationEdge
-            {
-                FromNodeId = corridor.Id,
-                ToNodeId = e101.Id,
-                Distance = 5
-            },
-
-            new NavigationEdge
-            {
-                FromNodeId = e101.Id,
-                ToNodeId = corridor.Id,
-                Distance = 5
-            },
-
-            new NavigationEdge
-            {
-                FromNodeId = corridor.Id,
-                ToNodeId = e102.Id,
-                Distance = 8
-            },
-
-            new NavigationEdge
-            {
-                FromNodeId = e102.Id,
-                ToNodeId = corridor.Id,
-                Distance = 8
-            },
-
-            new NavigationEdge
-            {
-                FromNodeId = corridor.Id,
-                ToNodeId = stairs.Id,
-                Distance = 12
-            },
-
-            new NavigationEdge
-            {
-                FromNodeId = stairs.Id,
-                ToNodeId = corridor.Id,
-                Distance = 12
-            },
-
-            new NavigationEdge
-            {
-                FromNodeId = stairs.Id,
-                ToNodeId = e201.Id,
-                Distance = 15
-            },
-
-            new NavigationEdge
-            {
-                FromNodeId = e201.Id,
-                ToNodeId = stairs.Id,
-                Distance = 15
-            }
-
-        );
-
-        context.SaveChanges();
-        context.QRCodes.AddRange(
-
-
-
-    new QRCode
-
+        var edges = new List<NavigationEdge>
+{
+    new NavigationEdge
     {
-
-        Code = "QR001",
-
-        NavigationNodeId = entrance.Id
-
+        FromNodeId = entrance.Id,
+        ToNodeId = corridor.Id,
+        Distance = 10,
+        IsBidirectional = true,
+        IsAccessible = true,
+        IsStair = false,
+        IsElevator = false,
+        Description = "Entrance to Main Corridor"
     },
 
-
-
-    new QRCode
-
+    new NavigationEdge
     {
-
-        Code = "QR002",
-
-        NavigationNodeId = corridor.Id
-
+        FromNodeId = corridor.Id,
+        ToNodeId = e101.Id,
+        Distance = 5,
+        IsBidirectional = true,
+        IsAccessible = true,
+        IsStair = false,
+        IsElevator = false,
+        Description = "Corridor to E101"
     },
 
-
-
-    new QRCode
-
+    new NavigationEdge
     {
-
-        Code = "QR003",
-
-        NavigationNodeId = e101.Id
-
+        FromNodeId = corridor.Id,
+        ToNodeId = e102.Id,
+        Distance = 5,
+        IsBidirectional = true,
+        IsAccessible = true,
+        IsStair = false,
+        IsElevator = false,
+        Description = "Corridor to E102"
     },
 
-
-
-    new QRCode
-
+    new NavigationEdge
     {
-
-        Code = "QR004",
-
-        NavigationNodeId = e102.Id
-
+        FromNodeId = corridor.Id,
+        ToNodeId = stairs.Id,
+        Distance = 10,
+        IsBidirectional = true,
+        IsAccessible = false,
+        IsStair = true,
+        IsElevator = false,
+        Description = "Main staircase"
     },
 
-
-
-    new QRCode
-
+    new NavigationEdge
     {
-
-        Code = "QR005",
-
-        NavigationNodeId = stairs.Id
-
-    },
-
-
-
-    new QRCode
-
-    {
-
-        Code = "QR006",
-
-        NavigationNodeId = e201.Id
-
+        FromNodeId = stairs.Id,
+        ToNodeId = e201.Id,
+        Distance = 6,
+        IsBidirectional = true,
+        IsAccessible = false,
+        IsStair = true,
+        IsElevator = false,
+        Description = "Stairs to Floor 2"
     }
+};
 
-
-
-);
-
-
-
+        context.NavigationEdges.AddRange(edges);
         context.SaveChanges();
     }
 }
