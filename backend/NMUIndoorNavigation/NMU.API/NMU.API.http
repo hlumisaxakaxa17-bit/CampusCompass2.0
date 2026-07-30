@@ -1,0 +1,6 @@
+@NMU.API_HostAddress = http://localhost:5169
+
+GET {{NMU.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
