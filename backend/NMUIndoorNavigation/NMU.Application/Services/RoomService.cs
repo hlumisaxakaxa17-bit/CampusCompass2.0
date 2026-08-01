@@ -61,6 +61,19 @@ public class RoomService : IRoomService
             FloorNumber = room.Floor?.Number ?? 0
         };
     }
+    public async Task<IEnumerable<RoomDto>> SearchAsync(string query)
+    {
+        var rooms = await _repository.SearchAsync(query);
+
+        return rooms.Select(r => new RoomDto
+        {
+            Id = r.Id,
+            RoomNumber = r.RoomNumber,
+            Description = r.Description ?? string.Empty,
+            FloorId = r.FloorId,
+            FloorNumber = r.Floor?.Number ?? 0
+        });
+    }
 
     public async Task<RoomDto> CreateAsync(CreateRoomDto dto)
     {

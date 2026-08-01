@@ -39,6 +39,19 @@ public class RoomRepository : IRoomRepository
             .Include(r => r.Floor)
             .FirstOrDefaultAsync(r => r.Id == id);
     }
+    public async Task<IEnumerable<Room>> SearchAsync(string query)
+    {
+        query = query.Trim().ToLower();
+
+        return await _context.Rooms
+            .Include(r => r.Floor)
+            .Where(r =>
+                r.RoomNumber.ToLower().Contains(query) ||
+                (r.Description != null &&
+                 r.Description.ToLower().Contains(query)))
+            .OrderBy(r => r.RoomNumber)
+            .ToListAsync();
+    }
 
     public async Task<Room> AddAsync(Room room)
     {

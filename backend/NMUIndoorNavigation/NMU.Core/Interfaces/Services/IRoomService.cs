@@ -18,4 +18,5 @@ public interface IRoomService
     Task<bool> UpdateAsync(int id, UpdateRoomDto dto);
 
     Task<bool> DeleteAsync(int id);
+    Task<IEnumerable<RoomDto>> SearchAsync(string query);
 }

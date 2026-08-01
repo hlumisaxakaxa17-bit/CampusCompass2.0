@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using NMU.Application.Services;
 using NMU.Core.DTOs.Room;
 using NMU.Core.Interfaces.Services;
 
@@ -34,6 +35,16 @@ public class RoomsController : ControllerBase
             return NotFound();
 
         return Ok(room);
+    }
+    [HttpGet("search")]
+    public async Task<ActionResult<IEnumerable<RoomDto>>> Search([FromQuery] string query)
+    {
+        if (string.IsNullOrWhiteSpace(query))
+            return BadRequest("Search query is required.");
+
+        var rooms = await _service.SearchAsync(query);
+
+        return Ok(rooms);
     }
 
     // GET: api/Rooms/floor/1

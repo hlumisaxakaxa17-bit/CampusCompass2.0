@@ -13,6 +13,8 @@ public interface IRoomRepository
 
     Task<Room?> GetByIdAsync(int id);
 
+    Task<IEnumerable<Room>> SearchAsync(string query);
+
     Task<Room> AddAsync(Room room);
 
     Task UpdateAsync(Room room);

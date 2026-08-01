@@ -10,4 +10,5 @@ public interface INavigationService
     Task<RouteResponseDto> FindShortestPathAsync(RouteRequestDto request);
     Task<RouteResponseDto> NavigateFromQRCodeAsync(NavigateRequestDto request);
     Task<List<DestinationDto>> GetDestinationsAsync();
+    Task<List<DestinationDto>> SearchDestinationsAsync(string search);
 }
