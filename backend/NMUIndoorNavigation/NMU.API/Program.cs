@@ -18,8 +18,8 @@ namespace NMU.API
         {
             var builder = WebApplication.CreateBuilder(args);
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
-    {
+            .AddJwtBearer(options =>
+        {
         options.TokenValidationParameters = new TokenValidationParameters
         {
             ValidateIssuer = true,
@@ -35,6 +35,16 @@ namespace NMU.API
         };
     });
             builder.Services.AddControllers();
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowFlutter", policy =>
+                {
+                    policy
+                        .AllowAnyOrigin()
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                });
+            });
 
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(options =>
@@ -103,6 +113,9 @@ namespace NMU.API
             }
 
             app.UseHttpsRedirection();
+
+            app.UseCors("AllowFlutter");
+
             app.UseAuthentication();
             app.UseAuthorization();
 

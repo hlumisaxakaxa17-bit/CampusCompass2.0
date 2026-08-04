@@ -181,4 +181,17 @@ public class NavigationService : INavigationService
             .OrderBy(n => n.Name)
             .ToList();
     }
+    public async Task<List<DestinationDto>> SearchDestinationsAsync(string search)
+    {
+        var nodes = await _repository.SearchNodesAsync(search);
+
+        return nodes
+            .Select(n => new DestinationDto
+            {
+                Id = n.Id,
+                Name = n.Name
+            })
+            .OrderBy(n => n.Name)
+            .ToList();
+    }
 }
