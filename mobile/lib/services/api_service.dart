@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 class ApiService {
-  static const String baseUrl = "http://192.168.1.18:5169/api/off/login";
+  static const String baseUrl = "http://192.168.1.18:5169/api";
 
   Future<http.Response> post(
     String endpoint,

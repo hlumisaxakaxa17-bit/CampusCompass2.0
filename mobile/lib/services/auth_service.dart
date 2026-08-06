@@ -27,6 +27,9 @@ class AuthService {
         final prefs = await SharedPreferences.getInstance();
 
         await prefs.setString("token", data["token"]);
+        await prefs.setString("fullName", data["fullName"]);
+        await prefs.setString("email", data["email"]);
+        await prefs.setString("role", data["role"]);
 
         return true;
       }
@@ -36,5 +39,35 @@ class AuthService {
       debugPrint("AUTH ERROR: $e");
       rethrow;
     }
+  }
+
+  Future<bool> isLoggedIn() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString("token") != null;
+  }
+
+  Future<void> logout() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+  }
+
+  Future<String?> getToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString("token");
+  }
+
+  Future<String?> getFullName() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString("fullName");
+  }
+
+  Future<String?> getEmail() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString("email");
+  }
+
+  Future<String?> getRole() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString("role");
   }
 }

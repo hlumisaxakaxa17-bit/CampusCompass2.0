@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+
 import 'screens/login/login_screen.dart';
+import 'screens/home/home_screen.dart';
+import 'services/auth_service.dart';
 
 void main() {
   runApp(const NMUNavigationApp());
@@ -30,20 +33,36 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+
   @override
   void initState() {
     super.initState();
+    checkLogin();
+  }
 
-    Future.delayed(const Duration(seconds: 3), () {
-      if (!mounted) return;
+  Future<void> checkLogin() async {
+    await Future.delayed(const Duration(seconds: 2));
 
+    final authService = AuthService();
+    final loggedIn = await authService.isLoggedIn();
+
+    if (!mounted) return;
+
+    if (loggedIn) {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => const LoginScreen(),
+          builder: (_) => const HomeScreen(),
         ),
       );
-    });
+    } else {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const LoginScreen(),
+        ),
+      );
+    }
   }
 
   @override
@@ -91,7 +110,9 @@ class _SplashScreenState extends State<SplashScreen> {
 
               const Text(
                 'Loading...',
-                style: TextStyle(fontSize: 16),
+                style: TextStyle(
+                  fontSize: 16,
+                ),
               ),
             ],
           ),

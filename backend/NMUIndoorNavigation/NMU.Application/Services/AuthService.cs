@@ -86,19 +86,34 @@ public class AuthService : IAuthService
 
     public async Task<AuthResponseDto?> LoginAsync(LoginDto dto)
     {
-        var user =
-            await _repository.GetByStudentNumberAsync(dto.StudentNumber);
+        Console.WriteLine($"Student Number entered: {dto.StudentNumber}");
+        Console.WriteLine($"Password entered: {dto.Password}");
+
+        var user = await _repository.GetByStudentNumberAsync(dto.StudentNumber);
 
         if (user == null)
+        {
+            Console.WriteLine("User NOT FOUND.");
             return null;
+        }
+
+        Console.WriteLine($"User found: {user.FullName}");
+        Console.WriteLine($"Stored hash: {user.PasswordHash}");
 
         var result = _passwordHasher.VerifyHashedPassword(
             dto.StudentNumber,
             user.PasswordHash,
             dto.Password);
 
+        Console.WriteLine($"Verification Result: {result}");
+
         if (result == PasswordVerificationResult.Failed)
+        {
+            Console.WriteLine("PASSWORD FAILED");
             return null;
+        }
+
+        Console.WriteLine("LOGIN SUCCESS");
 
         return new AuthResponseDto
         {
