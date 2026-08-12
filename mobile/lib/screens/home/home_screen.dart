@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../../services/auth_service.dart';
 import '../login/login_screen.dart';
+import '../campus/campus_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,6 +24,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> loadUser() async {
     final name = await _authService.getFullName();
+
+    if (!mounted) return;
 
     setState(() {
       fullName = name ?? "Student";
@@ -46,23 +50,28 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("NMU Indoor Navigation"),
+        title: const Text(
+          "NMU Indoor Navigation",
+        ),
         centerTitle: true,
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
         actions: [
           IconButton(
-            icon: const Icon(Icons.logout),
+            icon: const Icon(
+              Icons.logout,
+            ),
             onPressed: logout,
-          )
+          ),
         ],
       ),
+
       body: Padding(
         padding: const EdgeInsets.all(20),
+
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             Text(
               "Welcome, $fullName 👋",
               style: const TextStyle(
@@ -87,7 +96,9 @@ class _HomeScreenState extends State<HomeScreen> {
               readOnly: true,
               decoration: InputDecoration(
                 hintText: "Search destination...",
-                prefixIcon: const Icon(Icons.search),
+                prefixIcon: const Icon(
+                  Icons.search,
+                ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
                 ),
@@ -110,27 +121,23 @@ class _HomeScreenState extends State<HomeScreen> {
               width: double.infinity,
               height: 60,
               child: ElevatedButton.icon(
-                icon: const Icon(Icons.qr_code_scanner),
-                label: const Text(
-                  "Scan QR Code",
-                  style: TextStyle(fontSize: 18),
+                icon: const Icon(
+                  Icons.map,
                 ),
-                onPressed: () {},
-              ),
-            ),
-
-            const SizedBox(height: 15),
-
-            SizedBox(
-              width: double.infinity,
-              height: 60,
-              child: ElevatedButton.icon(
-                icon: const Icon(Icons.map),
                 label: const Text(
                   "Campus Map",
-                  style: TextStyle(fontSize: 18),
+                  style: TextStyle(
+                    fontSize: 18,
+                  ),
                 ),
-                onPressed: () {},
+                onPressed: () {
+  Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (context) => const CampusScreen(),
+    ),
+  );
+},
               ),
             ),
 
@@ -150,19 +157,39 @@ class _HomeScreenState extends State<HomeScreen> {
               child: ListView(
                 children: const [
                   ListTile(
-                    leading: Icon(Icons.location_on),
-                    title: Text("Engineering Building"),
-                    subtitle: Text("E101"),
+                    leading: Icon(
+                      Icons.location_on,
+                    ),
+                    title: Text(
+                      "Engineering Building",
+                    ),
+                    subtitle: Text(
+                      "E101",
+                    ),
                   ),
+
                   ListTile(
-                    leading: Icon(Icons.location_on),
-                    title: Text("Computer Lab"),
-                    subtitle: Text("E205"),
+                    leading: Icon(
+                      Icons.location_on,
+                    ),
+                    title: Text(
+                      "Computer Lab",
+                    ),
+                    subtitle: Text(
+                      "E205",
+                    ),
                   ),
+
                   ListTile(
-                    leading: Icon(Icons.location_on),
-                    title: Text("Library"),
-                    subtitle: Text("North Campus"),
+                    leading: Icon(
+                      Icons.location_on,
+                    ),
+                    title: Text(
+                      "Library",
+                    ),
+                    subtitle: Text(
+                      "North Campus",
+                    ),
                   ),
                 ],
               ),

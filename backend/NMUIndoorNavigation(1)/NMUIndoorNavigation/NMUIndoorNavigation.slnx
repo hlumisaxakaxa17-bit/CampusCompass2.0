@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="NMU.API/NMU.API.csproj" />
+  <Project Path="NMU.Application/NMU.Application.csproj" />
+  <Project Path="NMU.Core/NMU.Core.csproj" />
+  <Project Path="NMU.Infrastructure/NMU.Infrastructure.csproj" />
+  <Project Path="NMU.Tests/NMU.Tests.csproj" />
+</Solution>
